@@ -1,0 +1,28 @@
+name: My Terraform OpenTofu Workflow
+
+on: 
+  push:
+    branches:
+      - main
+      - feature/*
+      - release/*
+  pull_request:
+    branches:
+      - feature/* 
+  workflow_dispatch:
+
+jobs:
+  MyJob:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello World"
+
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+
+      - name: List of files in the repository
+        run: |   
+          echo "The repository ${{ github.repository }} contains the following files"
+          tree
+          
+      
